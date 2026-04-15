@@ -20,7 +20,7 @@
 # 'eevdf' - select 'EEVDF Scheduler'
 # 'rt' - select EEVDF, but includes a series of realtime patches
 # 'rt-bore' - select Burst-Oriented Response Enhancer, but includes a series of realtime patches
-: "${_cpusched:=cachyos}"
+: "${_cpusched:=bore}"
 
 ### Tweak kernel options prior to a build via nconfig
 : "${_makenconfig:=no}"
@@ -307,7 +307,7 @@ prepare() {
     cd "$_srcname"
 
     echo "Setting version..."
-    echo "-$pkgrel-vega" > localversion.10-pkgrel
+    echo "-$pkgrel" > localversion.10-pkgrel
     echo "${pkgbase#linux}-vega" > localversion.20-pkgname
 
     curl https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/drivers/hwmon/applesmc.c -o drivers/hwmon/applesmc.c
@@ -838,6 +838,7 @@ done
 b2sums=('40fefc434872c4ec8af8c780b2926d959ad74f1a3d94ad454d0f889caa67ab913cac3e5109f28c69c27acc4fc033c6c478128ba799447edbb207252923a63943'
         '588ec7c3df41893a4564b104540451f55d00fa2dbfda052372beca7ebab7a26e6e0925d66b606f84c4f7ba5f45a02a2b5bc504dd03bf9be368ecde4b90ac11e7'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
+        '9dc1a5a46d8ecf606323926f22b4ce0aaf910dc47fd9ab9b8d08d1600e0bb45109babf7098f390562d8d8456239bb44b7db13b175fe2f529b9784a603dc11fbe'
         '4cc6b41f3820253c8df73eb2b2582aa9d6e920066b9c18a643256c20f5725385a15cfbd399008faa3ddc609de996a71fecb4862f229d48aaac82d50c6ea246b9'
         '5b44cfca238193325edc5e6899a91e3d11d6f4966298da3448a367c0198479e9a8a88cb2a0754a5c3963c07c9da09db7dc257b569e9f7e8f8ed4f43188433e37'
         '21fc96ca4094ae64ef6b1a68dcfe5dd38714aea5252c8c51e72b0a4ace5536da567fc6d57a58fd5124e0792cd48703436224d0932550c2c1829a73a49b63a0e7'
