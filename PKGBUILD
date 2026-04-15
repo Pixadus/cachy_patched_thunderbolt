@@ -188,7 +188,7 @@ pkgrel=1
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS with other patches and improvements.'
 _kernver="$pkgver-$pkgrel"
-_kernuname="${pkgver}-${_pkgsuffix}"
+_kernuname="${pkgver}-${_pkgsuffix}-vega"
 arch=('x86_64')
 url="https://github.com/CachyOS/linux-cachyos"
 license=('GPL-2.0-only')
@@ -289,6 +289,8 @@ case "$_cpusched" in
 esac
 
 # t2 config patches
+source+=("${_patchsource_t2}/1001-Add-apple-bce-driver.patch")
+source+=("1002-Put-apple-bce-in-drivers-staging.patch")
 source+=("${_patchsource_t2}/3001-applesmc-convert-static-structures-to-drvdata.patch")
 source+=("${_patchsource_t2}/3002-applesmc-make-io-port-base-addr-dynamic.patch")
 source+=("${_patchsource_t2}/3003-applesmc-switch-to-acpi_device-from-platform.patch")
@@ -310,6 +312,7 @@ prepare() {
     echo "-$pkgrel" > localversion.10-pkgrel
     echo "${pkgbase#linux}-vega" > localversion.20-pkgname
 
+    rm -r drivers/staging/apple-bce
     curl https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/drivers/hwmon/applesmc.c -o drivers/hwmon/applesmc.c
 
     local src
@@ -836,9 +839,11 @@ for _p in "${pkgname[@]}"; do
 done
 
 b2sums=('40fefc434872c4ec8af8c780b2926d959ad74f1a3d94ad454d0f889caa67ab913cac3e5109f28c69c27acc4fc033c6c478128ba799447edbb207252923a63943'
-        '588ec7c3df41893a4564b104540451f55d00fa2dbfda052372beca7ebab7a26e6e0925d66b606f84c4f7ba5f45a02a2b5bc504dd03bf9be368ecde4b90ac11e7'
+        '8089adfc02e2a3c0719ab8a85164a4ca752c26854677ad3431d69cd9d2be6761d5242b5c07c2fad33a90710aac35bcbb30fed74b966c3c82a54d40ec50d4eb02'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
         '9dc1a5a46d8ecf606323926f22b4ce0aaf910dc47fd9ab9b8d08d1600e0bb45109babf7098f390562d8d8456239bb44b7db13b175fe2f529b9784a603dc11fbe'
+        'ee24309459100ba15b4148a7674e86422c089e4d9b60dd77af8c513883fa72140703dfe16d15246298a6d81f62b1741e1adcc19edd5e78471e9bcedb21b782f3'
+        'e61b15fd4f92be1fe63897735e9cabe559d53e332a5b108967a50bbebfe55d63d108a894d6567689ec431d2473232bbd45e556c9d75a649205cfdce30651e90e'
         '4cc6b41f3820253c8df73eb2b2582aa9d6e920066b9c18a643256c20f5725385a15cfbd399008faa3ddc609de996a71fecb4862f229d48aaac82d50c6ea246b9'
         '5b44cfca238193325edc5e6899a91e3d11d6f4966298da3448a367c0198479e9a8a88cb2a0754a5c3963c07c9da09db7dc257b569e9f7e8f8ed4f43188433e37'
         '21fc96ca4094ae64ef6b1a68dcfe5dd38714aea5252c8c51e72b0a4ace5536da567fc6d57a58fd5124e0792cd48703436224d0932550c2c1829a73a49b63a0e7'
