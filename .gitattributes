@@ -1,2 +1,4 @@
 linux-cachyos-7.0.0-1-x86_64.pkg.tar.zst filter=lfs diff=lfs merge=lfs -text
 linux-cachyos-headers-7.0.0-1-x86_64.pkg.tar.zst filter=lfs diff=lfs merge=lfs -text
+cachyos/linux-cachyos-7.0.0-1-x86_64.pkg.tar.zst filter=lfs diff=lfs merge=lfs -text
+cachyos/linux-cachyos-headers-7.0.0-1-x86_64.pkg.tar.zst filter=lfs diff=lfs merge=lfs -text
