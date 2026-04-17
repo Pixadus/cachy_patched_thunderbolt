@@ -180,15 +180,12 @@ _minor=0
 #_minorc=$((_minor+1))
 #_rcver=rc8
 pkgver=${_major}.${_minor}
-
-T2_PATCH_HASH=76589a89790c33c137d173f2d98b6096cd16b132
-
 _tagrel=2
-pkgrel=1
+pkgrel=2
 _srcname=cachyos-${_major}.${_minor}-${_tagrel}
 pkgdesc='Linux EEVDF + LTO + AutoFDO + Propeller Cachy Sauce Kernel by CachyOS with other patches and improvements.'
 _kernver="$pkgver-$pkgrel"
-_kernuname="${pkgver}-${_pkgsuffix}-vega"
+_kernuname="${pkgver}-${_pkgsuffix}"
 arch=('x86_64')
 url="https://github.com/CachyOS/linux-cachyos"
 license=('GPL-2.0-only')
@@ -216,7 +213,6 @@ makedepends=(
 )
 
 _patchsource="https://raw.githubusercontent.com/cachyos/kernel-patches/master/${_major}"
-_patchsource_t2="https://raw.githubusercontent.com/t2linux/linux-t2-patches/main/"
 _nv_ver=595.58.03
 _nv_pkg="NVIDIA-Linux-x86_64-${_nv_ver}"
 _nv_open_pkg="NVIDIA-kernel-module-source-${_nv_ver}"
@@ -257,6 +253,9 @@ if [ "$_build_nvidia_open" = "yes" ]; then
              "${_patchsource}/misc/nvidia/0005-fix-dp-add-Bigscreen-Beyond-VR-headset-to-WAR-databa.patch")
 fi
 
+# thunderbolt patches
+source+=("https://raw.githubusercontent.com/JavaOpenSoft/linux-t2-patch/58dee084c15df99003cf90d0365037b3b743f0d5/5001-fix-thunderbolt.patch")
+
 # Use generated AutoFDO Profile
 if [ "$_autofdo" = "yes" ] && [ -n "$_autofdo_profile_name" ]; then
     if [ -e "$_autofdo_profile_name" ]; then
@@ -288,17 +287,6 @@ case "$_cpusched" in
         source+=("${_patchsource}/misc/0001-rt-i915.patch");;
 esac
 
-# t2 config patches
-source+=("${_patchsource_t2}/1001-Add-apple-bce-driver.patch")
-source+=("1002-Put-apple-bce-in-drivers-staging.patch")
-source+=("${_patchsource_t2}/3001-applesmc-convert-static-structures-to-drvdata.patch")
-source+=("${_patchsource_t2}/3002-applesmc-make-io-port-base-addr-dynamic.patch")
-source+=("${_patchsource_t2}/3003-applesmc-switch-to-acpi_device-from-platform.patch")
-source+=("${_patchsource_t2}/3004-applesmc-key-interface-wrappers.patch")
-source+=("${_patchsource_t2}/3005-applesmc-basic-mmio-interface-implementation.patch")
-source+=("${_patchsource_t2}/3007-applesmc-Add-iMacPro-to-applesmc_whitelist.patch")
-source+=("${_patchsource_t2}/3008-applesmc-make-applesmc_remove-void.patch")
-
 export KBUILD_BUILD_HOST=cachyos
 export KBUILD_BUILD_USER="$pkgbase"
 export KBUILD_BUILD_TIMESTAMP="$(date -Ru${SOURCE_DATE_EPOCH:+d @$SOURCE_DATE_EPOCH})"
@@ -310,10 +298,7 @@ prepare() {
 
     echo "Setting version..."
     echo "-$pkgrel" > localversion.10-pkgrel
-    echo "${pkgbase#linux}-vega" > localversion.20-pkgname
-
-    rm -r drivers/staging/apple-bce
-    curl https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/drivers/hwmon/applesmc.c -o drivers/hwmon/applesmc.c
+    echo "${pkgbase#linux}" > localversion.20-pkgname
 
     local src
     for patch in "${source[@]}"; do
@@ -839,16 +824,8 @@ for _p in "${pkgname[@]}"; do
 done
 
 b2sums=('40fefc434872c4ec8af8c780b2926d959ad74f1a3d94ad454d0f889caa67ab913cac3e5109f28c69c27acc4fc033c6c478128ba799447edbb207252923a63943'
-        '8089adfc02e2a3c0719ab8a85164a4ca752c26854677ad3431d69cd9d2be6761d5242b5c07c2fad33a90710aac35bcbb30fed74b966c3c82a54d40ec50d4eb02'
+        'b247fa1ddea7d6124348fa66438715b1eb7afe279fd0d073cf9a366deecd322dbfea3843de0c61356f0d88b242cec42dbb6b2b2344d4ae9042335118c0c31e81'
         'c992567bd7dd8553432be496ffa1c17e2f5ebe9c7edb51945cf977e1b742dd6517c210d8843bb82744ca705efd07f8027cd7dde41b50215ebd707a34aa81462e'
-        '9dc1a5a46d8ecf606323926f22b4ce0aaf910dc47fd9ab9b8d08d1600e0bb45109babf7098f390562d8d8456239bb44b7db13b175fe2f529b9784a603dc11fbe'
-        'ee24309459100ba15b4148a7674e86422c089e4d9b60dd77af8c513883fa72140703dfe16d15246298a6d81f62b1741e1adcc19edd5e78471e9bcedb21b782f3'
-        'e61b15fd4f92be1fe63897735e9cabe559d53e332a5b108967a50bbebfe55d63d108a894d6567689ec431d2473232bbd45e556c9d75a649205cfdce30651e90e'
-        '4cc6b41f3820253c8df73eb2b2582aa9d6e920066b9c18a643256c20f5725385a15cfbd399008faa3ddc609de996a71fecb4862f229d48aaac82d50c6ea246b9'
-        '5b44cfca238193325edc5e6899a91e3d11d6f4966298da3448a367c0198479e9a8a88cb2a0754a5c3963c07c9da09db7dc257b569e9f7e8f8ed4f43188433e37'
-        '21fc96ca4094ae64ef6b1a68dcfe5dd38714aea5252c8c51e72b0a4ace5536da567fc6d57a58fd5124e0792cd48703436224d0932550c2c1829a73a49b63a0e7'
-        '9a0e324928465f4e8c69f4d5fb3fce90f32f67ad829e1b34a6ca287803c062e20ab3173e7e0e23503ac2888451136ceca079783c70acb4185a56923d4d881798'
-        '1ddf2f04370301ddd85c62295cefc995e633dea2007d09f3d500847677a1e65cb9db2437c87a4b6ef7334891acc6add71504359c4bbe2176bbb47008e15ded16'
-        'c6091da98ab2074d4bc45058573766ac4b6a2598e101d61efe46d292c213611dc1ff0a8aaf82479102059327381a63d6d5a1459fa795ffc98a1bbe213feb18dc'
-        '6684ab8eb206de7830ca4387731166d7d241e0f1f0cb957d1f61c969ce79db34ed410c6c9792dd036444d446bb608e0e5aa6a7553a768025aff1bf2f1b8e1957')
+        '0cbd0e59cdd0d8f0f65c2b3ce8dff4e4c520e5139aa1880fd647dfc32da3793240a41bcf52dee1cb9b1dad109ee84bcb7b819fda98f26861acde00c54fa0e333'
+        '9dc1a5a46d8ecf606323926f22b4ce0aaf910dc47fd9ab9b8d08d1600e0bb45109babf7098f390562d8d8456239bb44b7db13b175fe2f529b9784a603dc11fbe')
 
